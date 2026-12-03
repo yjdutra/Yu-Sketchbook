@@ -1,6 +1,7 @@
 ---
 // RF-12 / RF-13: capa, selos (estado e visibilidade), nome, tagline, até 5 tecnologias e as
-// ações. O link do GitHub só existe se o projeto é público (o schema garante o par, RN-02).
+// ações. O link do GitHub só existe se o projeto é público ou vitrine (o schema garante o par,
+// RN-02); na vitrine o texto diz que o link é a vitrine, não o app completo.
 import { Picture } from "astro:assets";
 import Icon from "@/components/icons/Icon.astro";
 import StatusBadge from "@/components/sections/StatusBadge.astro";
@@ -53,9 +54,18 @@ const titleId = `project-${project.id}-title`;
         <Icon name="arrow" size={16} />
       </a>
       {
-        data.visibility === "public" && data.repo && (
+        data.visibility !== "restricted" && data.repo && (
           <a href={data.repo} target="_blank" rel="noopener">
-            {t("project.viewCode", locale)}
+            {t(data.visibility === "showcase" ? "project.viewShowcase" : "project.viewCode", locale)}
+            <Icon name="external" size={16} />
+            <span class="sr-only">{t("a11y.newTab", locale)}</span>
+          </a>
+        )
+      }
+      {
+        data.videoUrl && (
+          <a href={data.videoUrl} target="_blank" rel="noopener">
+            {t("project.watchVideo", locale)}
             <Icon name="external" size={16} />
             <span class="sr-only">{t("a11y.newTab", locale)}</span>
           </a>

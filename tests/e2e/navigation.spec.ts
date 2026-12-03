@@ -18,6 +18,7 @@ import {
 const SECTION_KEYS = {
   impact: "section.impact",
   projects: "section.projects",
+  store: "section.store",
   journey: "section.journey",
   credentials: "section.credentials",
   playground: "section.playground",

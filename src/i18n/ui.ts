@@ -9,6 +9,7 @@ export const ui = {
   // Títulos das seções da home (RF-01). As âncoras são fixas e moram em SECTION_IDS.
   "section.impact": { en: "Impact", pt: "Impacto" },
   "section.projects": { en: "Projects", pt: "Projetos" },
+  "section.store": { en: "Store", pt: "Loja" },
   "section.journey": { en: "Journey", pt: "Trajetória" },
   "section.credentials": { en: "Certifications", pt: "Certificações" },
   "section.playground": { en: "For fun", pt: "Por diversão" },
@@ -22,6 +23,10 @@ export const ui = {
   "section.projects.subtitle": {
     en: "Products I built, from the problem to production.",
     pt: "Produtos que construí, do problema à produção.",
+  },
+  "section.store.subtitle": {
+    en: "Apps of mine that anyone can install today.",
+    pt: "Apps meus que qualquer pessoa pode instalar hoje.",
   },
   "section.journey.subtitle": {
     en: "From agricultural engineering to software and applied AI.",
@@ -76,11 +81,14 @@ export const ui = {
   "project.status.development": { en: "In development", pt: "Em desenvolvimento" },
   "project.status.archived": { en: "Archived", pt: "Arquivado" },
   "project.visibility.public": { en: "Public · GitHub", pt: "Público · GitHub" },
+  "project.visibility.showcase": { en: "Public showcase · GitHub", pt: "Vitrine pública · GitHub" },
   "project.visibility.restricted": {
     en: "Private code · details on request",
     pt: "Código privado · detalhes sob consulta",
   },
   "project.viewCode": { en: "View the code on GitHub", pt: "Ver o código no GitHub" },
+  "project.viewShowcase": { en: "See the showcase on GitHub", pt: "Ver a vitrine no GitHub" },
+  "project.watchVideo": { en: "Watch the video", pt: "Ver o vídeo" },
   "project.openLive": { en: "Open the app", pt: "Abrir o app" },
   "project.readMore": { en: "See the project", pt: "Ver o projeto" },
   "project.problem": { en: "The problem", pt: "O problema" },
@@ -93,6 +101,13 @@ export const ui = {
   // do cartão tem 222 px e os dois links precisam caber numa linha só.
   "playground.code": { en: "Code", pt: "Código" },
   "playground.live": { en: "Play it", pt: "Jogar" },
+
+  // Seção Store/Loja: o botão diz em qual loja, e o selo diz que está disponível.
+  "store.available": { en: "Available", pt: "Disponível" },
+  "store.install.chrome-web-store": {
+    en: "Get it on the Chrome Web Store",
+    pt: "Instalar na Chrome Web Store",
+  },
 
   // Credenciais (RF-18).
   "credential.verify": { en: "Verify", pt: "Verificar" },
@@ -148,6 +163,7 @@ export type UiKey = keyof typeof ui;
 export const SECTION_IDS = {
   impact: "impact",
   projects: "projects",
+  store: "store",
   journey: "journey",
   credentials: "credentials",
   playground: "playground",

@@ -10,6 +10,7 @@ import {
   playgroundSchema,
   profileSchema,
   projectSchema,
+  storeSchema,
 } from "@/lib/schemas";
 import { loadCollection, type CollectionName } from "../support/content";
 
@@ -18,6 +19,7 @@ import { loadCollection, type CollectionName } from "../support/content";
 const image = () => z.any();
 const projects = projectSchema(image);
 const credentials = credentialSchema(image);
+const store = storeSchema(image);
 const achievements = achievementSchema(z.object({ id: z.string() }));
 // No YAML a referência é o id em texto; o Astro a transforma em { collection, id }.
 const achievementsFromYaml = achievementSchema(z.string().transform((id) => ({ id })));
@@ -130,6 +132,28 @@ describe("projectSchema — RN-02 / CA-06", () => {
     const result = projects.safeParse({ ...validProject, tagline: { en: "Only English" } });
     expect(result.success).toBe(false);
     expect(issuesAt(result)).toContain("tagline.pt");
+  });
+
+  it("showcase (vitrine pública) exige repo, como public", () => {
+    const { repo: _repo, ...withoutRepo } = validProject;
+    expect(projects.safeParse({ ...validProject, visibility: "showcase" }).success).toBe(true);
+    const result = projects.safeParse({ ...withoutRepo, visibility: "showcase" });
+    expect(result.success).toBe(false);
+    expect(issuesAt(result)).toContain("repo");
+  });
+
+  it("videoUrl só aceita YouTube em https", () => {
+    const ok = "https://www.youtube.com/watch?v=lv5axK8McMk";
+    expect(projects.safeParse({ ...validProject, videoUrl: ok }).success).toBe(true);
+    expect(projects.safeParse({ ...validProject, videoUrl: "https://youtu.be/x" }).success).toBe(
+      true,
+    );
+    expect(
+      projects.safeParse({ ...validProject, videoUrl: "http://www.youtube.com/watch?v=x" }).success,
+    ).toBe(false);
+    expect(
+      projects.safeParse({ ...validProject, videoUrl: "https://vimeo.com/123" }).success,
+    ).toBe(false);
   });
 
   it("status e visibility fora do enum são recusados", () => {
@@ -274,6 +298,7 @@ const schemaOf: Record<CollectionName, z.ZodType> = {
   achievements: achievementsFromYaml,
   projects,
   playground: playgroundSchema,
+  store,
   credentials,
 };
 
@@ -318,4 +343,31 @@ describe.each(Object.keys(schemaOf) as CollectionName[])("conteúdo real: %s", (
       }
     },
   );
+});
+
+// Seção "Store"/"Loja": só app publicado numa loja. O schema não tem status nem nota de propósito.
+describe("storeSchema — seção Store", () => {
+  const validItem = {
+    name: "Home de links",
+    icon: "icon.png",
+    store: "chrome-web-store",
+    storeUrl: "https://chromewebstore.google.com/detail/abc",
+    platform: L("Chrome and Chromium browsers", "Chrome e navegadores Chromium"),
+    tagline: L("A tagline", "Uma tagline"),
+    order: 1,
+  };
+
+  it("o item mínimo passa", () => {
+    expect(store.safeParse(validItem).success).toBe(true);
+  });
+
+  it("loja fora do enum e link sem https são recusados", () => {
+    expect(store.safeParse({ ...validItem, store: "app-store" }).success).toBe(false);
+    expect(store.safeParse({ ...validItem, storeUrl: "http://x.com" }).success).toBe(false);
+  });
+
+  it("tagline sem pt é recusada (RN-01)", () => {
+    const result = store.safeParse({ ...validItem, tagline: { en: "Only English" } });
+    expect(issuesAt(result)).toContain("tagline.pt");
+  });
 });

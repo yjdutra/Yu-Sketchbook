@@ -1,6 +1,7 @@
 ---
 // Home compartilhada por / e /pt: a diferença entre idiomas é só o conteúdo (RF-06).
-// RF-01: Hero, Impacto, Projetos, Trajetória, Certificações, Por diversão e Contato, nessa ordem,
+// RF-01: Hero, Impacto, Projetos, Store/Loja, Trajetória, Certificações, Por diversão e Contato,
+// nessa ordem,
 // cada seção com a âncora fixa de SECTION_IDS (a ordem da const é a ordem da página).
 import Contact from "@/components/sections/Contact.astro";
 import Credentials from "@/components/sections/Credentials.astro";
@@ -9,6 +10,7 @@ import ImpactCard from "@/components/sections/ImpactCard.astro";
 import PlaygroundCard from "@/components/sections/PlaygroundCard.astro";
 import ProjectCard from "@/components/sections/ProjectCard.astro";
 import Section from "@/components/sections/Section.astro";
+import StoreCard from "@/components/sections/StoreCard.astro";
 import Timeline from "@/components/sections/Timeline.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { SECTION_IDS } from "@/i18n/ui";
@@ -20,6 +22,7 @@ import {
   getPlayground,
   getProfile,
   getPublishedProjects,
+  getStore,
   type Experience,
 } from "@/lib/content";
 
@@ -28,10 +31,11 @@ interface Props {
 }
 
 const { locale } = Astro.props;
-const [profile, impact, projects, journey, credentials, playground] = await Promise.all([
+const [profile, impact, projects, store, journey, credentials, playground] = await Promise.all([
   getProfile(),
   getImpactAchievements(),
   getPublishedProjects(),
+  getStore(),
   getJourney(),
   getCredentials(),
   getPlayground(),
@@ -99,8 +103,19 @@ const person = {
   </Section>
 
   <Section
-    id={SECTION_IDS.journey}
+    id={SECTION_IDS.store}
     index={3}
+    title={t("section.store", locale)}
+    subtitle={t("section.store.subtitle", locale)}
+  >
+    <ul class="store">
+      {store.map((item) => <StoreCard locale={locale} item={item} />)}
+    </ul>
+  </Section>
+
+  <Section
+    id={SECTION_IDS.journey}
+    index={4}
     title={t("section.journey", locale)}
     subtitle={t("section.journey.subtitle", locale)}
   >
@@ -115,7 +130,7 @@ const person = {
 
   <Section
     id={SECTION_IDS.credentials}
-    index={4}
+    index={5}
     title={t("section.credentials", locale)}
     subtitle={t("section.credentials.subtitle", locale)}
   >
@@ -124,7 +139,7 @@ const person = {
 
   <Section
     id={SECTION_IDS.playground}
-    index={5}
+    index={6}
     title={t("section.playground", locale)}
     subtitle={t("section.playground.subtitle", locale)}
   >
@@ -135,7 +150,7 @@ const person = {
 
   <Section
     id={SECTION_IDS.contact}
-    index={6}
+    index={7}
     title={t("section.contact", locale)}
     subtitle={t("section.contact.subtitle", locale)}
   >
@@ -152,6 +167,14 @@ const person = {
   .project-list {
     display: grid;
     gap: var(--space-6);
+  }
+
+  .store {
+    display: grid;
+    gap: var(--space-5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
   .playground {

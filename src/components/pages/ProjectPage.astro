@@ -1,7 +1,7 @@
 ---
 // Página de projeto compartilhada por /projects/<slug> e /pt/projects/<slug> (RF-03).
 // RF-14: problema, o que faz, galeria com alt e legenda, destaques em linguagem leiga, stack e os
-// links de repositório e de demo quando existem.
+// links de repositório, de demo e de vídeo quando existem.
 import { Picture } from "astro:assets";
 import Icon from "@/components/icons/Icon.astro";
 import StatusBadge from "@/components/sections/StatusBadge.astro";
@@ -46,21 +46,34 @@ const back = `${localizePath("/", locale)}#${SECTION_IDS.projects}`;
       <h1 class="page__title">{data.name}</h1>
       <p class="page__tagline">{data.tagline[locale]}</p>
       {
-        (data.repo || data.liveUrl) && (
+        (data.repo || data.liveUrl || data.videoUrl) && (
           <div class="page__actions">
             {data.liveUrl && (
               <ButtonLink href={data.liveUrl} locale={locale} external>
                 {t("project.openLive", locale)}
               </ButtonLink>
             )}
-            {data.visibility === "public" && data.repo && (
+            {data.visibility !== "restricted" && data.repo && (
               <ButtonLink
                 href={data.repo}
                 locale={locale}
                 variant={data.liveUrl ? "secondary" : "primary"}
                 external
               >
-                {t("project.viewCode", locale)}
+                {t(
+                  data.visibility === "showcase" ? "project.viewShowcase" : "project.viewCode",
+                  locale,
+                )}
+              </ButtonLink>
+            )}
+            {data.videoUrl && (
+              <ButtonLink
+                href={data.videoUrl}
+                locale={locale}
+                variant={data.liveUrl || data.repo ? "secondary" : "primary"}
+                external
+              >
+                {t("project.watchVideo", locale)}
               </ButtonLink>
             )}
           </div>

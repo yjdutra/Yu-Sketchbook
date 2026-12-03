@@ -1,5 +1,6 @@
 ---
-// RF-13 / RN-02: público mostra que o código está no GitHub; restrito mostra o cadeado e o texto.
+// RF-13 / RN-02: público e vitrine mostram que há código no GitHub; restrito mostra o cadeado.
+// A vitrine tem texto próprio para "Público" não prometer o app inteiro.
 // É selo, não link: o link do repositório é uma ação separada no cartão.
 import Icon from "@/components/icons/Icon.astro";
 import { t, type Locale } from "@/i18n/utils";
@@ -14,7 +15,7 @@ const { locale, visibility } = Astro.props;
 ---
 
 <span class="pill">
-  <Icon name={visibility === "public" ? "code" : "lock"} size={16} />
+  <Icon name={visibility === "restricted" ? "lock" : "code"} size={16} />
   {t(`project.visibility.${visibility}`, locale)}
 </span>
 

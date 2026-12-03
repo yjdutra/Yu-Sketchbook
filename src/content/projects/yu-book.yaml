@@ -127,6 +127,6 @@ gallery:
     caption:
       en: "Claude works inside Yu-book directly."
       pt: "O Claude trabalha dentro do Yu-book diretamente."
-order: 1
+order: 3
 featured: true
 draft: false

@@ -1,0 +1,102 @@
+# Fonte: README público (github.com/yjdutra/LifeLogs) e os números do agente do projeto (API 452,
+# app 372 testes; 20 ferramentas MCP; 23 ilustrações). Texto do Consultor de carreira, aprovado pelo
+# Yuri em 2026-12-03. Em produção para uso pessoal (confirmado pelo agente do LifeLogs em 03/12).
+# Imagens: telas com dados de exemplo; nunca a pasta celular/ (agenda real).
+name: LifeLogs
+tagline:
+  en: "A calendar and habit tracker for Android that AI agents can plan for you."
+  pt: "Agenda e hábitos para Android, que agentes de IA podem planejar por você."
+status: production
+visibility: public
+repo: https://github.com/yjdutra/LifeLogs
+problem:
+  en: >-
+    Planning apps try to do everything and end up nagging you. I wanted a small app that only
+    shows the day and keeps score, and leaves the planning to AI agents I already use.
+  pt: >-
+    Apps de planejamento tentam fazer tudo e acabam cobrando você. Eu queria um app pequeno, que só
+    mostra o dia e marca os pontos, e deixa o planejamento para os agentes de IA que eu já uso.
+whatItDoes:
+  en: >-
+    LifeLogs keeps a calendar, habits with points and a daily streak, with a home-screen widget on
+    Android. AI agents like Claude can read the agenda, book a whole week and log habits through
+    the same rules as the app, and everything they create is marked as made by AI. It runs in
+    production for my own daily use: the API is live, the app is on my phone with real data, and
+    my AI agents use it every day.
+  pt: >-
+    O LifeLogs guarda a agenda, hábitos com pontos e uma ofensiva diária, com um widget na tela
+    inicial do Android. Agentes de IA como o Claude leem a agenda, montam a semana inteira e
+    registram hábitos pelas mesmas regras do app, e tudo o que eles criam fica marcado como feito
+    por IA. Está em produção para o meu uso pessoal: a API está no ar, o app roda no meu celular
+    com dados reais e os meus agentes de IA usam todo dia.
+highlights:
+  - title:
+      en: "One set of rules for the app and the AI"
+      pt: "As mesmas regras para o app e para a IA"
+    body:
+      en: >-
+        The app and the AI agents (an MCP server with 20 tools) call the same business rules. A
+        test fails if anything else tries to reach the database.
+      pt: >-
+        O app e os agentes de IA (um servidor MCP com 20 ferramentas) chamam as mesmas regras de
+        negócio. Um teste falha se qualquer outra parte tentar acessar o banco de dados.
+  - title:
+      en: "Repeating events that behave like Google Calendar"
+      pt: "Eventos repetidos que se comportam como no Google Agenda"
+    body:
+      en: >-
+        Daily, weekly or monthly series, edits to "this, following or all", and daylight saving
+        time handled by hand, with no date library. Changing a series never rewrites the past.
+      pt: >-
+        Séries diárias, semanais ou mensais, edição de "só esta, as seguintes ou todas", e horário
+        de verão tratado à mão, sem biblioteca de datas. Mudar uma série nunca reescreve o passado.
+  - title:
+      en: "A streak widget with 23 illustrations"
+      pt: "Um widget de ofensiva com 23 ilustrações"
+    body:
+      en: >-
+        The Android widget shows the streak with art that changes with the state and the time of
+        day. It never calculates anything itself: it shows what the server says.
+      pt: >-
+        O widget do Android mostra a ofensiva com uma arte que muda conforme o estado e a hora do
+        dia. Ele não calcula nada sozinho: mostra o que o servidor diz.
+  - title:
+      en: "824 automated tests"
+      pt: "824 testes automáticos"
+    body:
+      en: >-
+        452 tests for the server, run against a real database, and 372 for the mobile app. Date
+        rules are also checked against many randomly generated cases.
+      pt: >-
+        São 452 testes no servidor, rodando contra um banco de dados real, e 372 no app. As regras
+        de data também são conferidas em muitos casos gerados ao acaso.
+stack:
+  - TypeScript
+  - React Native
+  - Expo
+  - Node.js
+  - Fastify
+  - PostgreSQL
+  - MCP
+cover: ../../assets/projects/lifelogs/cover.png
+coverAlt:
+  en: "Three LifeLogs screens: today with the streak and habits, the habit list, and the calendar"
+  pt: "Três telas do LifeLogs: o dia com a ofensiva e os hábitos, a lista de hábitos e a agenda"
+gallery:
+  - image: ../../assets/projects/lifelogs/01-widgets.png
+    alt:
+      en: "Nine versions of the Android streak widget, each with its own illustration and phrase"
+      pt: "Nove versões do widget de ofensiva do Android, cada uma com ilustração e frase próprias"
+    caption:
+      en: "The widget art changes with the streak state and the time of day."
+      pt: "A arte do widget muda com o estado da ofensiva e a hora do dia."
+  - image: ../../assets/projects/lifelogs/02-habit.png
+    alt:
+      en: "A habit's page with a 12-day streak and the daily goal, next to the Today screen"
+      pt: "A página de um hábito com 12 dias de ofensiva e a meta do dia, ao lado da tela Hoje"
+    caption:
+      en: "Keeping the streak and meeting the goal are two separate signals. Sample data."
+      pt: "Manter a ofensiva e bater a meta são dois sinais separados. Dados de exemplo."
+order: 4
+featured: true
+draft: false

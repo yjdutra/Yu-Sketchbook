@@ -1,0 +1,125 @@
+# Fonte: README da vitrine pública (github.com/yjdutra/yufin-showcase) e relatório de segurança do
+# YuFin (2026-12-03). Texto do Consultor de carreira, aprovado pelo Yuri em 2026-12-03.
+# `showcase`: o link é a vitrine (código sem histórico, dados fictícios); o app segue privado.
+# Regra do Yuri: nada de valores, renda, dívidas ou nome de banco no texto; "Open Finance via
+# Pluggy" nunca junto de nome de banco. Todas as imagens são do `pnpm demo` (dados fictícios); as
+# visões gerais são as versões neutras, sem nome de banco.
+name: YuFin
+tagline:
+  en: "Personal finance run by an AI agent: I send the statements, Claude organizes them, and a dashboard shows what still fits in the month."
+  pt: "Finanças pessoais operadas por um agente de IA: mando os extratos, o Claude organiza e um painel mostra o que ainda cabe no mês."
+status: production
+visibility: showcase
+repo: https://github.com/yjdutra/yufin-showcase
+problem:
+  en: >-
+    Spreadsheets and bank apps show the past. I wanted to talk to my finances, see what still fits
+    in the month, and find hidden costs like interest and installments in one place.
+  pt: >-
+    Planilhas e apps de banco mostram o passado. Eu queria conversar com as minhas finanças, ver o
+    que ainda cabe no mês e achar custos escondidos, como juros e parcelas, num lugar só.
+whatItDoes:
+  en: >-
+    I send statements and card bills, and Claude imports, matches and organizes everything through
+    YuFin's own MCP server. Bank data also syncs daily through Open Finance via Pluggy. I use it
+    every day. The link opens the public showcase: a copy of the code without its development
+    history and with sample data only. The app itself stays private.
+  pt: >-
+    Eu mando extratos e faturas, e o Claude importa, concilia e organiza tudo pelo servidor MCP
+    próprio do YuFin. Os dados do banco também chegam todo dia por Open Finance via Pluggy. Uso
+    todo dia. O link abre a vitrine pública: uma cópia do código sem o histórico de desenvolvimento
+    e só com dados fictícios. O app em si continua privado.
+highlights:
+  - title:
+      en: "An AI agent with 45 tools, held to the same rules"
+      pt: "Um agente de IA com 45 ferramentas, nas mesmas regras"
+    body:
+      en: >-
+        Every one of the 45 MCP tools goes through the same validation and audit trail as the web
+        app. A rule never exists only for the AI.
+      pt: >-
+        Cada uma das 45 ferramentas MCP passa pela mesma validação e pela mesma trilha de auditoria
+        do app web. Nenhuma regra existe só para a IA.
+  - title:
+      en: "Statement text is data, not orders"
+      pt: "Texto de extrato é dado, não ordem"
+    body:
+      en: >-
+        Store names and transfer descriptions reach the AI marked as untrusted, so a line in a
+        statement can't give the agent instructions.
+      pt: >-
+        Nomes de loja e descrições de Pix chegam à IA marcados como não confiáveis, para que uma
+        linha do extrato não consiga dar ordens ao agente.
+  - title:
+      en: "Everything the agent does can be undone"
+      pt: "Tudo o que o agente faz pode ser desfeito"
+    body:
+      en: >-
+        The database records every change, and any batch, from the web or from the agent, can be
+        undone, with a preview first.
+      pt: >-
+        O banco registra toda mudança, e qualquer lote, vindo da web ou do agente, pode ser
+        desfeito, com uma prévia antes.
+  - title:
+      en: "Money handled to the cent"
+      pt: "Dinheiro tratado ao centavo"
+    body:
+      en: >-
+        Amounts are whole cents, never decimals. Importing the same month twice, or in another
+        format, never duplicates anything.
+      pt: >-
+        Valores são guardados em centavos inteiros, nunca com casas decimais. Importar o mesmo mês
+        duas vezes, ou em outro formato, nunca duplica nada.
+  - title:
+      en: "1,500+ automated tests"
+      pt: "Mais de 1.500 testes automáticos"
+    body:
+      en: >-
+        Domain, API, MCP and end-to-end tests, with the end-to-end suite running against the
+        production build. Screenshots and docs use sample data only.
+      pt: >-
+        Testes de domínio, API, MCP e ponta a ponta, com o ponta a ponta rodando contra o build de
+        produção. Capturas e documentação usam só dados fictícios.
+stack:
+  - TypeScript
+  - React
+  - Fastify
+  - PostgreSQL
+  - MCP
+  - Claude
+cover: ../../assets/projects/yufin/cover.png
+coverAlt:
+  en: "YuFin dashboard on desktop: the month's spending and how each category closed against its limit, with sample data"
+  pt: "Painel do YuFin no computador: gastos do mês e como cada categoria fechou no limite, com dados fictícios"
+gallery:
+  - image: ../../assets/projects/yufin/01-mobile.png
+    alt:
+      en: "The same overview on a phone, in dark mode, with sample data"
+      pt: "A mesma visão geral no celular, em tema escuro, com dados fictícios"
+    caption:
+      en: "Phone and desktop are both first-class. Sample data."
+      pt: "Celular e computador têm o mesmo cuidado. Dados fictícios."
+  - image: ../../assets/projects/yufin/02-plan.png
+    alt:
+      en: "Monthly plan with a goal per category and a box to ask Claude to build the plan"
+      pt: "Plano do mês com uma meta por categoria e um campo para pedir ao Claude que monte o plano"
+    caption:
+      en: "Claude builds the monthly plan through the MCP server. Sample data."
+      pt: "O Claude monta o plano do mês pelo servidor MCP. Dados fictícios."
+  - image: ../../assets/projects/yufin/03-invoices.png
+    alt:
+      en: "A card bill with its status, due date and categorized purchases, with sample data"
+      pt: "Uma fatura com situação, vencimento e compras categorizadas, com dados fictícios"
+    caption:
+      en: "Each bill follows its card's billing cycle. Sample data."
+      pt: "Cada fatura segue o ciclo do cartão. Dados fictícios."
+  - image: ../../assets/projects/yufin/04-transactions.png
+    alt:
+      en: "List of transactions with merchant names cleaned up and a category on each, with sample data"
+      pt: "Lista de lançamentos com nomes de estabelecimento limpos e uma categoria em cada, com dados fictícios"
+    caption:
+      en: "Every transaction categorized, by the agent or by hand. Sample data."
+      pt: "Cada lançamento categorizado, pelo agente ou à mão. Dados fictícios."
+order: 2
+featured: true
+draft: false

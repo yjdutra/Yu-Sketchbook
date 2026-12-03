@@ -114,9 +114,13 @@ export const projectSchema = <I extends z.ZodType>(image: () => I) =>
       name: z.string().min(1), // nome próprio, não traduz
       tagline: text,
       status: z.enum(["production", "development", "archived"]),
-      visibility: z.enum(["public", "restricted"]),
+      // showcase: o link é uma vitrine pública (código sem histórico, dados fictícios); o app
+      // completo segue privado. Selo e botão próprios, para "Público" não prometer o app inteiro.
+      visibility: z.enum(["public", "showcase", "restricted"]),
       repo: githubUrl.optional(),
       liveUrl: httpsUrl.optional(),
+      // Vídeo de demonstração (YouTube), aberto em nova aba: nada embutido, pelo peso e pela CSP.
+      videoUrl: z.url({ protocol: /^https$/, hostname: /^(www\.)?youtube\.com$|^youtu\.be$/ }).optional(),
       problem: text,
       whatItDoes: text,
       highlights: z.array(z.object({ title: text, body: text })).min(1).max(6),
@@ -131,9 +135,13 @@ export const projectSchema = <I extends z.ZodType>(image: () => I) =>
       draft: z.boolean().default(false), // RN-03: filtrado só em getPublishedProjects()
     })
     .superRefine((project, ctx) => {
-      // RN-02: público mostra o código; restrito não pode vazar o link.
-      if (project.visibility === "public" && !project.repo) {
-        ctx.addIssue({ code: "custom", path: ["repo"], message: "public exige repo (RN-02)" });
+      // RN-02: público e vitrine mostram o código; restrito não pode vazar o link.
+      if (project.visibility !== "restricted" && !project.repo) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["repo"],
+          message: `${project.visibility} exige repo (RN-02)`,
+        });
       }
       if (project.visibility === "restricted" && project.repo) {
         ctx.addIssue({ code: "custom", path: ["repo"], message: "restricted proíbe repo (RN-02)" });
@@ -155,6 +163,23 @@ export const playgroundSchema = z.object({
   icon: z.enum(["joystick", "cat", "satellite", "clock"]), // o desenho mora em Icon.astro
   order: z.number().int(),
 });
+
+// Seção "Store"/"Loja": só app publicado e aprovado numa loja, que qualquer pessoa instala hoje.
+// Item em revisão não entra (não há campo de status: estar aqui é estar disponível). Sem nota,
+// contagem de usuários nem versão, que a loja muda sem o site saber.
+export const storeSchema = <I extends z.ZodType>(image: () => I) =>
+  z.object({
+    name: z.string().min(1), // nome público na loja, não traduz
+    icon: image(), // o PNG 128 px da loja
+    store: z.enum(["chrome-web-store"]), // decide o rótulo do botão ("Instalar na Chrome Web Store")
+    storeUrl: httpsUrl,
+    platform: text, // "Chrome e navegadores Chromium"
+    tagline: text, // uma frase, até 18 palavras
+    image: image().optional(), // captura com dados de exemplo
+    imageAlt: text.optional(),
+    repo: githubUrl.optional(), // só se o código for público
+    order: z.number().int(),
+  });
 
 export const credentialSchema = <I extends z.ZodType>(image: () => I) =>
   z.object({

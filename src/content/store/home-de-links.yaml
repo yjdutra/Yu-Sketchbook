@@ -1,0 +1,19 @@
+# Fonte: ficha da loja (Shared/portfolio/store-home-de-links.md), conferida na página pública da
+# Chrome Web Store em 2026-12-03. Publicada, grátis, interface só em português. Sem nota, contagem
+# de usuários nem versão (a loja mostra 0 avaliações). Repositório não é público: sem `repo`.
+# A captura mostra a 1.0.1 (em revisão na loja); a 1.0.0 no ar só muda o botão de adicionar.
+name: Home de links
+icon: ../../assets/store/home-de-links/icon.png
+store: chrome-web-store
+storeUrl: https://chromewebstore.google.com/detail/dkjinaeagiiepebhjhckepnpnacecfha
+platform:
+  en: "Chrome and Chromium browsers · free · interface in Portuguese"
+  pt: "Chrome e navegadores Chromium · grátis · interface em português"
+tagline:
+  en: "Turns your new tab into a clean home for your favorite sites, organized in folders."
+  pt: "Transforma a nova aba numa vitrine dos seus sites favoritos, organizados em pastas."
+image: ../../assets/store/home-de-links/grid.png
+imageAlt:
+  en: "The new tab with a grid of site icons and a column of folders, with sample links"
+  pt: "A nova aba com uma grade de ícones de sites e uma coluna de pastas, com links de exemplo"
+order: 1

@@ -181,3 +181,9 @@ reporte ao `frontend`.
   Yu-book com os números do README (25 ferramentas, 780 + 121 testes); credenciais da AWS com mês e
   ano do LinkedIn (a lista simples mostra só mês e ano; o álbum mantém o dia do selo) e a "Introduction
   to Generative AI"; `profile.languages` (idioma + nível, como no LinkedIn) fecha a Trajetória.
+- **2026-12-03 (rodada 2, aprovada pelo Yuri):** projetos na ordem Smartek AI Agents · YuFin ·
+  Yu-book · LifeLogs · Guia do Eleitor. `visibility: showcase` (selo "Vitrine pública · GitHub",
+  botão "Ver a vitrine") para o YuFin, cujo link é a vitrine e não o app. `videoUrl` (só YouTube)
+  dá o botão "Ver o vídeo" (Guia, arquivado). Seção **Store/Loja** logo depois de Projetos
+  (collection `store`): só app publicado numa loja, sem nota, usuários nem versão. YuFin: nunca
+  valores no texto nem nome de banco; imagens só do `pnpm demo`. LifeLogs: nunca a pasta celular/.

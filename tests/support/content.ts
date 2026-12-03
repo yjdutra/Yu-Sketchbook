@@ -15,6 +15,7 @@ export type CollectionName =
   | "achievements"
   | "projects"
   | "playground"
+  | "store"
   | "credentials";
 
 export type RawEntry = { id: string; file: string; data: Record<string, unknown> };

@@ -1,0 +1,75 @@
+# Fonte: resumo do projeto (agente do Guia do Eleitor, 2026-12-03). Texto do Consultor de carreira,
+# aprovado pelo Yuri em 2026-12-03: selo "arquivado" e botão do vídeo. Não está na loja, e a landing
+# e a versão web estão fora do ar: sem link de loja nem de site, e sem dizer que foi lançado.
+name: Guia do Eleitor
+tagline:
+  en: "An Android app that shows what each Brazilian congressperson does, from public data."
+  pt: "Um app Android que mostra o que cada deputado federal faz, a partir de dados públicos."
+status: archived
+visibility: restricted
+videoUrl: https://www.youtube.com/watch?v=lv5axK8McMk
+problem:
+  en: >-
+    The Chamber of Deputies publishes a lot of open data, but in a form few voters will read:
+    expenses, speeches, votes and bills are spread across an API.
+  pt: >-
+    A Câmara publica muitos dados abertos, mas num formato que pouco eleitor lê: despesas,
+    discursos, votações e projetos ficam espalhados numa API.
+whatItDoes:
+  en: >-
+    The app turns that data into simple screens: each deputy's expenses with filters, speeches,
+    events and bills, plus committees, votes with each party's position, and favorites saved on the
+    phone. No account and no server of its own. It reached test builds for Android and has a demo
+    video; it is not in the store.
+  pt: >-
+    O app transforma esses dados em telas simples: despesas de cada deputado com filtros,
+    discursos, eventos e projetos, além de comissões, votações com a orientação de cada bancada e
+    favoritos salvos no celular. Sem cadastro e sem servidor próprio. Chegou a versões de teste
+    para Android e tem um vídeo de demonstração; não está na loja.
+highlights:
+  - title:
+      en: "Public data, no login"
+      pt: "Dado público, sem login"
+    body:
+      en: "The app talks straight to the Chamber's open data API. Nothing about the user leaves the phone."
+      pt: "O app conversa direto com a API de Dados Abertos da Câmara. Nada sobre quem usa sai do celular."
+  - title:
+      en: "Long lists that stay fast"
+      pt: "Listas longas que continuam rápidas"
+    body:
+      en: "Lists load 30 items at a time as you scroll, and answers are cached for five minutes."
+      pt: "As listas carregam 30 itens por vez conforme você rola, e as respostas ficam em cache por cinco minutos."
+  - title:
+      en: "Every vote, in detail"
+      pt: "Cada votação em detalhe"
+    body:
+      en: "Votes show each deputy's vote and the party's guidance; bills show authors, topics and their path through the house."
+      pt: "As votações mostram o voto de cada deputado e a orientação da bancada; os projetos mostram autores, temas e a tramitação."
+stack:
+  - React Native
+  - Expo
+  - TypeScript
+  - TanStack Query
+  - NativeWind
+cover: ../../assets/projects/guia-do-eleitor/cover.jpg
+coverAlt:
+  en: "Guia do Eleitor on five phone screens: a deputy's expenses, a committee, filters, a vote and an event"
+  pt: "O Guia do Eleitor em cinco telas: despesas de um deputado, uma comissão, filtros, uma votação e um evento"
+gallery:
+  - image: ../../assets/projects/guia-do-eleitor/01-deputy.png
+    alt:
+      en: "A deputy's page, the expense filters by year, month and term, and the filtered expense list"
+      pt: "A página de um deputado, os filtros de despesa por ano, mês e legislatura e a lista filtrada"
+    caption:
+      en: "Each deputy's expenses, filtered in a few taps."
+      pt: "As despesas de cada deputado, filtradas em poucos toques."
+  - image: ../../assets/projects/guia-do-eleitor/02-votes.png
+    alt:
+      en: "A vote with each party's guidance and every deputy's vote, a list of bills, and a committee"
+      pt: "Uma votação com a orientação das bancadas e o voto de cada deputado, uma lista de projetos e uma comissão"
+    caption:
+      en: "Votes, bills and committees, from the Chamber's open data."
+      pt: "Votações, projetos e comissões, a partir dos dados abertos da Câmara."
+order: 5
+featured: false
+draft: false

@@ -77,11 +77,13 @@ describe("strings de interface — RN-01", () => {
 
   // A lista é à mão de propósito: ela é a cópia da ordem do PRD, e serve para uma seção nova não
   // entrar na home sem passar pela decisão de onde ela fica. "Por diversão" entra em 5º, depois
-  // das Certificações e antes do Contato — o Contato fecha a página.
+  // das Certificações e antes do Contato — o Contato fecha a página. A Store/Loja entra logo depois
+  // de Projetos (decisão do Yuri, 2026-12-03).
   it("as âncoras do RF-01 são as do PRD, na ordem, iguais nos dois idiomas", () => {
     expect(Object.values(SECTION_IDS)).toEqual([
       "impact",
       "projects",
+      "store",
       "journey",
       "credentials",
       "playground",

@@ -98,6 +98,6 @@ cover: ../../assets/projects/smartek-ai-agents/cover.png
 coverAlt:
   en: "Illustration: a lead writes on WhatsApp, the AI agent replies and updates the CRM, and a person takes over if anything fails"
   pt: "Ilustração: um lead escreve no WhatsApp, o agente de IA responde e atualiza o CRM, e uma pessoa assume se algo falhar"
-order: 2
+order: 1
 featured: true
 draft: false

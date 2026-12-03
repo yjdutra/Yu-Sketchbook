@@ -28,17 +28,28 @@ for (const project of projects) {
         await expect(main.getByRole("img", { name: text(item.alt), exact: true })).toHaveCount(1);
       }
 
-      if (data.visibility === "public") {
+      if (data.visibility === "public" || data.visibility === "showcase") {
         const repo = main.locator(`a[href="${String(data.repo)}"]`).first();
         await expect(repo).toBeVisible();
         await expect(repo).toHaveAttribute("target", "_blank");
         await expect(repo).toHaveAttribute("rel", /noopener/);
+        // A vitrine diz que é vitrine, no selo e no botão: "Público" não promete o app inteiro.
+        if (data.visibility === "showcase") {
+          await expect(main).toContainText(t("project.visibility.showcase", locale));
+          await expect(repo).toContainText(t("project.viewShowcase", locale));
+        }
       } else {
         await expect(main.locator('a[href*="github.com"]')).toHaveCount(0);
         await expect(main).toContainText(t("project.visibility.restricted", locale));
       }
       if (data.liveUrl) {
         await expect(main.locator(`a[href="${String(data.liveUrl)}"]`).first()).toBeVisible();
+      }
+      if (data.videoUrl) {
+        const video = main.locator(`a[href="${String(data.videoUrl)}"]`).first();
+        await expect(video).toBeVisible();
+        await expect(video).toContainText(t("project.watchVideo", locale));
+        await expect(video).toHaveAttribute("target", "_blank");
       }
 
       // Volta para a home no mesmo idioma.

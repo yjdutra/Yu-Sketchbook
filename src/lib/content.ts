@@ -14,6 +14,7 @@ export type Experience = CollectionEntry<"experience">;
 export type Achievement = CollectionEntry<"achievements">;
 export type Project = CollectionEntry<"projects">;
 export type Playground = CollectionEntry<"playground">;
+export type StoreItem = CollectionEntry<"store">;
 export type Credential = CollectionEntry<"credentials">;
 
 // RN-03: listagem, getStaticPaths e sitemap passam por aqui. Não filtre `draft` em outro lugar.
@@ -53,7 +54,14 @@ export async function getJourney(): Promise<JourneyItem[]> {
   }));
 }
 
-// A seção 05 ("Por diversão"): todos sempre aparecem, só a ordem é do conteúdo. Não há draft
+// A seção Store/Loja: só apps publicados numa loja (o schema não tem rascunho nem status), na
+// ordem de `order`.
+export async function getStore(): Promise<StoreItem[]> {
+  const items = await getCollection("store");
+  return items.sort(byOrder);
+}
+
+// A seção "Por diversão": todos sempre aparecem, só a ordem é do conteúdo. Não há draft
 // nem featured a filtrar aqui (ver o comentário de playgroundSchema).
 export async function getPlayground(): Promise<Playground[]> {
   const toys = await getCollection("playground");

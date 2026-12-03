@@ -9,6 +9,7 @@ import {
   playgroundSchema,
   profileSchema,
   projectSchema,
+  storeSchema,
 } from "@/lib/schemas";
 
 // Todas as collections são YAML, para a RN-01 valer de forma uniforme pelo schema. O id da
@@ -32,6 +33,11 @@ const projects = defineCollection({
 // A seção 05 ("Por diversão") não tem imagem nem referência: o schema entra inteiro.
 const playground = defineCollection({ loader: yaml("playground"), schema: playgroundSchema });
 
+const store = defineCollection({
+  loader: yaml("store"),
+  schema: ({ image }) => storeSchema(image),
+});
+
 const credentials = defineCollection({
   loader: yaml("credentials"),
   schema: ({ image }) => credentialSchema(image),
@@ -43,5 +49,6 @@ export const collections = {
   achievements,
   projects,
   playground,
+  store,
   credentials,
 };
