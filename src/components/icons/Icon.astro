@@ -16,6 +16,7 @@ interface Props {
     | "joystick"
     | "cat"
     | "satellite"
+    | "clock"
     | "status-production"
     | "status-development"
     | "status-archived";
@@ -94,6 +95,15 @@ const isStatus = name.startsWith("status-");
         transform="rotate(-30 12 12)"
         d="M10.2 9.8h3.6v4.4h-3.6zM3.6 8h4.4v8H3.6zM16 8h4.4v8H16zM8 12h2.2M13.8 12h2.2M12 9.8V6.8M10.6 6.8h2.8"
       />
+    )
+  }
+  {/* Relógio de ponteiros, a cara do redclock: 10h10, a pose de vitrine, e um pino no centro. */}
+  {
+    name === "clock" && (
+      <>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 12 8.6 9.6M12 12l4.4-3.2M12 12h.01" />
+      </>
     )
   }
   {name === "status-production" && <circle cx="12" cy="12" r="5.5" fill="currentColor" />}

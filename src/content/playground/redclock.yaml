@@ -1,0 +1,20 @@
+# Fonte: README do repositório (github.com/yjdutra/redclock). Texto do Consultor de carreira,
+# aprovado pelo Yuri em 2026-12-02. Selos pela plataforma, sem "Java": os currículos não citam a
+# linguagem. Sem liveUrl: o APK mora nos Releases, linkados pelo README, e "Jogar" não serve.
+name: redclock
+tagline:
+  en: "A red Android clock widget with real hands and the time in numbers or in words."
+  pt: "Um widget de relógio vermelho para Android, com ponteiros de verdade e a hora em números ou por extenso."
+why:
+  en: >-
+    My home screen deserved a nicer clock: hands that really move, an elegant serif font, and very
+    little battery use.
+  pt: >-
+    Minha tela inicial merecia um relógio mais bonito: ponteiros que andam de verdade, uma fonte
+    serifada elegante e pouco gasto de bateria.
+repo: https://github.com/yjdutra/redclock
+stack:
+  - Android
+  - Widget
+icon: clock
+order: 4

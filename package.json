@@ -13,7 +13,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "cv": "astro build && tsx scripts/cv.ts",
+    "cv": "tsx scripts/cv.ts",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "budget": "tsx tests/budget.ts",

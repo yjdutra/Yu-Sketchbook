@@ -32,8 +32,8 @@ export const ui = {
     pt: "Cursos de IA aplicada e nuvem.",
   },
   "section.playground.subtitle": {
-    en: "Three apps I built on weekends, with no deadline and no client.",
-    pt: "Três apps que fiz em fins de semana, sem prazo e sem cliente.",
+    en: "Small apps I built on weekends, with no deadline and no client.",
+    pt: "Apps pequenos que fiz em fins de semana, sem prazo e sem cliente.",
   },
   "section.contact.subtitle": {
     en: "Open to remote work with international teams. Email is the fastest way to reach me.",
@@ -63,6 +63,7 @@ export const ui = {
   "experience.present": { en: "Present", pt: "Atual" },
   // RF-16: título do bloco de formação, no fim da Trajetória.
   "journey.education": { en: "Education", pt: "Formação" },
+  "journey.languages": { en: "Languages", pt: "Idiomas" },
   "journey.results": { en: "Key results", pt: "Principais resultados" },
   // RF-17: complemento só para leitor de tela do link que leva ao cartão em Impacto.
   "journey.impactLink": {
@@ -126,16 +127,6 @@ export const ui = {
   "language.code": { en: "EN", pt: "PT" },
 
   "footer.backToTop": { en: "Back to top", pt: "Voltar ao topo" },
-
-  // Página do CV (/cv/), fonte do PDF. RN-07: sem telefone.
-  "cv.title": { en: "CV", pt: "Currículo" },
-  "cv.description": {
-    en: "Printable CV of Yuri J. Dutra, software and AI engineer.",
-    pt: "Currículo de Yuri J. Dutra, engenheiro de software e de IA, pronto para imprimir.",
-  },
-  "cv.profile": { en: "Profile", pt: "Perfil" },
-  "cv.experience": { en: "Experience", pt: "Experiência" },
-  "cv.portfolio": { en: "Portfolio", pt: "Portfólio" },
 
   "project.backHome": { en: "Back to home", pt: "Voltar para o início" },
   "draft.banner": {

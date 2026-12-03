@@ -12,10 +12,8 @@ interface Props {
   title: string;
   description: string;
   locale: Locale;
-  // 404 e /cv: fora do índice, sem canonical nem hreflang (uma 404 não é "a mesma página").
+  // 404: fora do índice, sem canonical nem hreflang (uma 404 não é "a mesma página").
   noindex?: boolean;
-  // /cv: documento de impressão. Sem barra, sem rodapé, sem script de tema e sempre no claro.
-  bare?: boolean;
   // Repassado à troca de idioma (a 404 troca para a home do outro idioma).
   languagePath?: string;
   ogType?: "website" | "profile" | "article";
@@ -27,7 +25,6 @@ const {
   description,
   locale,
   noindex = false,
-  bare = false,
   languagePath,
   ogType = "website",
   backToTop = true,
@@ -53,12 +50,12 @@ const ogAlt = `${name} · ${profile.data.headline[locale]}`;
 ---
 
 <!doctype html>
-<html lang={HTML_LANG[locale]} data-theme={bare ? "light" : undefined}>
+<html lang={HTML_LANG[locale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content={bare ? "light" : "light dark"} />
-    {!bare && <ThemeScript />}
+    <meta name="color-scheme" content="light dark" />
+    <ThemeScript />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -94,11 +91,11 @@ const ogAlt = `${name} · ${profile.data.headline[locale]}`;
     <slot name="head" />
   </head>
   <body>
-    {!bare && <SkipLink locale={locale} />}
-    {!bare && <SiteHeader locale={locale} name={name} languagePath={languagePath} />}
+    <SkipLink locale={locale} />
+    <SiteHeader locale={locale} name={name} languagePath={languagePath} />
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    {!bare && <SiteFooter locale={locale} name={name} backToTop={backToTop} />}
+    <SiteFooter locale={locale} name={name} backToTop={backToTop} />
   </body>
 </html>

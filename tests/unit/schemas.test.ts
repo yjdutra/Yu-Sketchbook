@@ -204,7 +204,7 @@ describe("playgroundSchema — seção 05", () => {
     expect(issuesAt(result)).toContain("why.pt");
   });
 
-  it("os três experimentos reais passam, e nenhum traz draft ou featured", () => {
+  it("os experimentos reais passam, e nenhum traz draft ou featured", () => {
     const toys = loadCollection("playground");
     expect(toys.length).toBeGreaterThan(0);
     for (const toy of toys) {

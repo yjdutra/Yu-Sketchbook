@@ -104,7 +104,13 @@ const person = {
     title={t("section.journey", locale)}
     subtitle={t("section.journey.subtitle", locale)}
   >
-    <Timeline locale={locale} journey={journey} education={me.education} impactIds={impactIds} />
+    <Timeline
+      locale={locale}
+      journey={journey}
+      education={me.education}
+      languages={me.languages}
+      impactIds={impactIds}
+    />
   </Section>
 
   <Section
@@ -161,10 +167,10 @@ const person = {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    /* Três de uma vez já em 768: é a leitura que diz "isso aqui é diversão". Duas colunas deixariam
-       um buraco, com três itens. */
+    /* Com quatro experimentos, 2 × 2 a partir de 768: três colunas deixariam um cartão sozinho na
+       segunda linha, e quatro espremeriam o texto. Com número ímpar, rever esta grade. */
     .playground {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

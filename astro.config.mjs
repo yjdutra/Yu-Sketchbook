@@ -4,11 +4,10 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "astro/config";
 
-// Rotas que existem em dist/ mas não devem ser indexadas. O /cv é a fonte do PDF (noindex) e a
-// 404 não é página de conteúdo. Draft não precisa entrar aqui: getPublishedProjects()
+// Rotas que existem em dist/ mas não devem ser indexadas: a 404 não é página de conteúdo. Draft não precisa entrar aqui: getPublishedProjects()
 // (src/lib/content.ts) já impede que a rota exista no build de produção (RN-03). Se um dia surgir
 // outra rota fora do índice, ela entra nesta lista.
-const SITEMAP_EXCLUDED = [/\/cv\/?$/, /\/404\/?$/];
+const SITEMAP_EXCLUDED = [/\/404\/?$/];
 
 export default defineConfig({
   site: "https://yuri-jorge.up.railway.app",

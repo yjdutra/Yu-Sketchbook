@@ -1,9 +1,9 @@
-# Fonte: docs/Profile.pdf. Cargo por decisão do Yuri no Checkpoint B (o LinkedIn diz "Software
-# Engineering"). O id do arquivo não muda: os achievements o referenciam (RN-04).
+# Fonte: docs/Profile.pdf. Cargo igual ao do LinkedIn e dos currículos (decisão do Yuri,
+# 2026-12-02). O id do arquivo não muda: os achievements o referenciam (RN-04).
 company: Smartek Life
 role:
-  en: "Software Engineer & AI Engineer"
-  pt: "Engenheiro de Software e de IA"
+  en: "Software Engineer"
+  pt: "Engenheiro de Software"
 start: 2024-09-01
 location: "Goiânia, GO"
 summary:

@@ -168,5 +168,16 @@ reporte ao `frontend`.
   embora não esteja no LinkedIn.
 - **2026-10-03:** as 2 credenciais da AWS ficam **sem data** (lista simples). O **AWS Cloud Club
   Sul-Americana** fica sem `skills`, data e link: não há fonte, e não se inventa (RN-06).
-- **2026-10-03:** o **CV é um PDF próprio**, EN e PT, gerado do conteúdo do site, **sem
-  telefone** (RN-07), em `public/cv/yuri-dutra-cv-{en,pt}.pdf`.
+- **2026-12-02:** o **CV para download é o Applied AI Mid** da base de currículos do Consultor de
+  carreira, EN e PT, **sem telefone** (RN-07), em `public/cv/yuri-dutra-cv-{en,pt}.pdf`. Entra
+  por `pnpm cv <pasta>`, que confere telefone e páginas antes de copiar. A página `/cv/` que
+  imprimia o PDF próprio (decisão de 2026-10-03) saiu.
+- **2026-12-02:** cargo atual na Smartek = **"Software Engineer"**, igual ao LinkedIn. Na seção 05
+  os selos mostram a **plataforma** (Linux, Android), não a linguagem: os currículos não citam
+  Python nem Java. Entrou o **redclock** (4º experimento) e o caso restrito **Smartek AI Agents**
+  (código da empresa, sem link, capa ilustrada em `docs/design/capas/`).
+- **2026-12-02 (2ª rodada, aprovada pelo Yuri):** resumo e "At a glance" falam em "5 anos de
+  software em produção" (não só automação); CRM com **6 ferramentas** e 100% iguais lado a lado;
+  Yu-book com os números do README (25 ferramentas, 780 + 121 testes); credenciais da AWS com mês e
+  ano do LinkedIn (a lista simples mostra só mês e ano; o álbum mantém o dia do selo) e a "Introduction
+  to Generative AI"; `profile.languages` (idioma + nível, como no LinkedIn) fecha a Trajetória.

@@ -28,15 +28,12 @@ async function violations(page: Page, include?: string) {
 }
 
 for (const sitePage of sitePages()) {
-  // A página-fonte do CV é para impressão e fica sempre clara; não tem tema escuro a auditar.
-  for (const theme of sitePage.kind === "cv" ? (["light"] as const) : THEMES) {
+  for (const theme of THEMES) {
     test(`axe: ${sitePage.name}, tema ${theme}`, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme });
       const response = await page.goto(sitePage.path);
       expect(response?.status()).toBe(sitePage.status);
-      if (sitePage.kind !== "cv") {
-        await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
-      }
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
       await hydrateIslands(page);
       expect(await violations(page)).toEqual([]);
     });

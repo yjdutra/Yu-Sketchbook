@@ -50,6 +50,8 @@ export const profileSchema = z
         }),
       )
       .default([]),
+    // Idiomas e nível, como no LinkedIn. Fecham a Trajetória, depois da formação.
+    languages: z.array(z.object({ name: text, level: text })).default([]),
   })
   .superRefine((profile, ctx) => {
     // O traço precisa achar o trecho nos dois idiomas; senão ele some sem aviso de um deles.
@@ -150,7 +152,7 @@ export const playgroundSchema = z.object({
   repo: githubUrl, // obrigatório, não opcional: todo experimento desta seção é público
   liveUrl: httpsUrl.optional(), // só o PokéDex Arena tem demo jogável
   stack: z.array(z.string().min(1)).min(1).max(4),
-  icon: z.enum(["joystick", "cat", "satellite"]), // o desenho mora em Icon.astro
+  icon: z.enum(["joystick", "cat", "satellite", "clock"]), // o desenho mora em Icon.astro
   order: z.number().int(),
 });
 

@@ -144,6 +144,17 @@ for (const locale of LOCALES) {
       for (const item of education) {
         expect(content.indexOf(item.institution)).toBeGreaterThan(Math.max(...order));
       }
+      // Idiomas fecham a Trajetória, depois da formação, com o nível no idioma da página.
+      type Language = { name: { en: string; pt: string }; level: { en: string; pt: string } };
+      const languages = (profile.languages as Language[] | undefined) ?? [];
+      const afterEducation = Math.max(
+        ...order,
+        ...education.map((item) => content.indexOf(item.institution)),
+      );
+      for (const item of languages) {
+        expect(content.indexOf(text(item.name, locale))).toBeGreaterThan(afterEducation);
+        await expect(journey).toContainText(text(item.level, locale));
+      }
       // A data do YAML é meia-noite UTC; o mês certo é o do UTC (ver tests/unit/dates.test.ts).
       const month = new Intl.DateTimeFormat(locale === "en" ? "en" : "pt-BR", {
         month: "short",

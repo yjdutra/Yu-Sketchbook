@@ -12,9 +12,10 @@ why:
     Todo monitor de sistema parece planilha. Esse sua quando a máquina esquenta e dorme quando nada
     acontece — 15 expressões, desenhadas pixel a pixel.
 repo: https://github.com/yjdutra/MyPCStatus
+# Selos pela plataforma, não pela linguagem: os currículos não citam Python, e o site não os
+# contradiz (decisão do Yuri, 2026-12-02).
 stack:
-  - Python
+  - Linux
   - GTK 3
-  - Cairo
 icon: cat
 order: 2

@@ -1,22 +1,24 @@
-# Fonte: docs/Profile.pdf, Smartek Life · Software Engineering.
+# Fonte: currículos do Consultor de carreira (base/experiencias.md e cases-smartek-erp-crm.md),
+# aprovado pelo Yuri em 2026-12-02: 6 ferramentas, ~2.300 leads/mês, 82% numa automação, 100%
+# iguais lado a lado, −70%. Substitui a versão de 4 ferramentas do Profile.pdf de outubro.
 experience: smartek-life-software-engineering
 title:
-  en: "In-house CRM replacing a fragile tool chain"
-  pt: "CRM próprio no lugar de uma cadeia frágil"
+  en: "In-house CRM in place of six borrowed tools"
+  pt: "CRM próprio no lugar de seis ferramentas emprestadas"
 metric:
   after: "−70%"
   label:
     en: "cost of sales and automation tools"
     pt: "custo com ferramentas de vendas e automação"
 problem:
-  en: "Sales depended on four chained tools (Pipedrive, Zapier, Make, n8n). When any one failed, capturing new leads broke."
-  pt: "As vendas dependiam de quatro ferramentas encadeadas (Pipedrive, Zapier, Make, n8n). Se uma falhasse, a captura de leads parava."
+  en: "About 2,300 leads a month passed through six undocumented third-party tools. 82% came through one automation on someone else's personal account."
+  pt: "Cerca de 2.300 leads por mês passavam por seis ferramentas de terceiros, sem documentação. 82% chegavam por uma automação na conta pessoal de outra pessoa."
 action:
-  en: "I replaced the chain with an in-house CRM connected to Meta, Pipedrive and WhatsApp, which fills in lead data automatically."
-  pt: "Troquei essa cadeia por um CRM próprio, integrado a Meta, Pipedrive e WhatsApp, que completa os dados dos leads sozinho."
+  en: "I built an in-house CRM with its own WhatsApp channel, and ran it side by side with the old tool before the switch."
+  pt: "Construí um CRM próprio, com canal de WhatsApp próprio, e rodei lado a lado com a ferramenta antiga antes da troca."
 result:
-  en: "No single failure can stop lead capture anymore, and the cost of sales and automation tools fell 70%."
-  pt: "Nenhuma falha isolada derruba mais a captura de leads, e o custo com ferramentas de vendas e automação caiu 70%."
+  en: "Side by side, it gave the same result on 100% of the leads, and the cost of sales tools fell 70%."
+  pt: "Lado a lado, deu o mesmo resultado em 100% dos leads, e o custo com ferramentas de vendas caiu 70%."
 skills: [Node.js, Next.js, PostgreSQL]
 featured: true
 order: 2

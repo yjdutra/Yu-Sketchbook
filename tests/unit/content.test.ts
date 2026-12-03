@@ -31,10 +31,11 @@ describe("conteúdo real", () => {
     const credentials = loadCollection("credentials");
     const album = credentials.filter((c) => c.data.badge !== undefined);
     const list = credentials.filter((c) => c.data.badge === undefined);
-    // Decisão do Yuri (2026-10-03): 4 selos da Claude Academy no álbum, 2 da AWS na lista.
+    // Decisão do Yuri (2026-10-03): 4 selos da Claude Academy no álbum; as da AWS na lista (3
+    // desde 2026-12-02, com a de IA generativa).
     expect(album.map((c) => c.data.track)).toEqual(Array(album.length).fill("Claude Academy"));
     expect(album.length).toBe(4);
-    expect(list.length).toBe(2);
+    expect(list.length).toBe(3);
   });
 
   it("RN-03 / CA-09: o filtro de produção remove exatamente os drafts", () => {

@@ -154,7 +154,6 @@ for (const file of htmlFiles) {
   const external = blocking.filter((s) => s.attrs.src !== undefined);
   const inline = blocking.filter((s) => s.attrs.src === undefined);
   const theme = inline.filter((s) => /data-?theme|dataset\.theme/.test(s.body));
-  // Zero também vale (a página-fonte do CV não tem troca de tema).
   const okHead =
     external.length === 0 &&
     inline.length <= 1 &&

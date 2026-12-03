@@ -112,8 +112,8 @@ for (const locale of LOCALES) {
   });
 }
 
-test("noindex: 404 e /cv ficam fora do índice e sem canonical", async ({ page }) => {
-  for (const path of ["/this-page-does-not-exist/", "/pt/404/", "/cv/", "/pt/cv/"]) {
+test("noindex: a 404 fica fora do índice e sem canonical", async ({ page }) => {
+  for (const path of ["/this-page-does-not-exist/", "/pt/404/"]) {
     await page.goto(path);
     await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute("content", /noindex/);
     await expect(page.locator('link[rel="canonical"]'), path).toHaveCount(0);

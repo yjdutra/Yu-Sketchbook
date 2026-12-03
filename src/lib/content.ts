@@ -53,7 +53,7 @@ export async function getJourney(): Promise<JourneyItem[]> {
   }));
 }
 
-// A seção 05 ("Por diversão"): os três sempre aparecem, só a ordem é do conteúdo. Não há draft
+// A seção 05 ("Por diversão"): todos sempre aparecem, só a ordem é do conteúdo. Não há draft
 // nem featured a filtrar aqui (ver o comentário de playgroundSchema).
 export async function getPlayground(): Promise<Playground[]> {
   const toys = await getCollection("playground");

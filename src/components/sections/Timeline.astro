@@ -1,6 +1,6 @@
 ---
 // RF-16: experiências da mais recente para a mais antiga (a ordem vem do getJourney()) e, por
-// último, a formação.
+// último, a formação e os idiomas.
 import TimelineItem from "@/components/sections/TimelineItem.astro";
 import { t, type Locale } from "@/i18n/utils";
 import type { JourneyItem, Profile } from "@/lib/content";
@@ -10,10 +10,11 @@ interface Props {
   locale: Locale;
   journey: JourneyItem[];
   education: Profile["data"]["education"];
+  languages: Profile["data"]["languages"];
   impactIds: ReadonlySet<string>;
 }
 
-const { locale, journey, education, impactIds } = Astro.props;
+const { locale, journey, education, languages, impactIds } = Astro.props;
 const present = t("experience.present", locale);
 ---
 
@@ -42,6 +43,24 @@ const present = t("experience.present", locale);
             </p>
             <p class="education__degree">
               <strong>{item.degree[locale]}</strong> · {item.institution}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+{/* Sem período, então sem nota na margem: só o idioma e o nível, como no LinkedIn. */}
+{
+  languages.length > 0 && (
+    <div class="education">
+      <h3 class="education__title">{t("journey.languages", locale)}</h3>
+      <ul class="education__list">
+        {languages.map((item) => (
+          <li>
+            <p class="education__degree">
+              <strong>{item.name[locale]}</strong> · {item.level[locale]}
             </p>
           </li>
         ))}

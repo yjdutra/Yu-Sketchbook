@@ -1,0 +1,103 @@
+# Caso restrito (RN-02): o código é da Smartek Life e não pode ser verificado em público. Entrou
+# por decisão do Yuri em 2026-12-02, "de caráter informativo".
+# Fonte: base de currículos do Consultor de carreira (cases-smartek-erp-crm.md, levantado em
+# 2026-12-01 no repositório do ERP). RN-06: US$ 0,0018 por resposta, 63,6% de cache, ~2.300
+# leads/mês, 11 de 21, 4 de 24 → 0, ~30%, 25 conversas, 213 mensagens, 142 ações e 14 achados vêm
+# de lá. Limites da fonte respeitados: é piloto (status "development") e não há métrica de vendas.
+# As 6 ferramentas substituídas moram no achievement in-house-crm, não aqui.
+# A capa é ilustração (docs/design/capas/), não captura: telas e dados da empresa não aparecem.
+name: Smartek AI Agents
+tagline:
+  en: "AI agents that answer sales leads on WhatsApp and update the CRM, with a person on standby."
+  pt: "Agentes de IA que atendem leads de vendas no WhatsApp e atualizam o CRM, com uma pessoa de prontidão."
+status: development
+visibility: restricted
+problem:
+  en: >-
+    The sales team gets about 2,300 leads a month, and every first reply was done by hand. An AI
+    could answer in seconds, but a badly tuned bot talking to a real customer was not an option.
+  pt: >-
+    O time de vendas recebe cerca de 2.300 leads por mês, e toda primeira resposta era feita à mão.
+    Uma IA responderia em segundos, mas um robô mal calibrado falando com cliente de verdade não
+    era opção.
+whatItDoes:
+  en: >-
+    Inside the company's own management system, which I wrote alone, I built AI agents that talk to
+    leads on WhatsApp in real time. Each agent can update the sales pipeline, record what the
+    customer needs, schedule a follow-up and leave a note for the salesperson. Instructions, AI
+    model and allowed actions are set on screen, with no new release. It has been in a pilot with
+    real customers since November 2026. The code belongs to the company, so it stays private.
+  pt: >-
+    Dentro do sistema de gestão da própria empresa, que escrevi sozinho, construí agentes de IA que
+    conversam com os leads no WhatsApp em tempo real. Cada agente pode atualizar o funil de vendas,
+    registrar o que o cliente precisa, agendar um retorno e deixar uma nota para o vendedor.
+    Instruções, modelo de IA e ações permitidas são ajustados na tela, sem nova versão. Está em
+    piloto com clientes reais desde novembro de 2026. O código é da empresa, por isso fica privado.
+highlights:
+  - title:
+      en: "A fraction of a cent per reply"
+      pt: "Uma fração de centavo por resposta"
+    body:
+      en: >-
+        Every reply records what it cost. In the pilot the average was US$ 0.0018 per reply, with
+        63.6% of the input reused from cache, because I designed the order of the AI's instructions
+        for reuse.
+      pt: >-
+        Cada resposta grava quanto custou. No piloto, a média foi de US$ 0,0018 por resposta, com
+        63,6% da entrada reaproveitada do cache, porque desenhei a ordem das instruções da IA para
+        ser reaproveitada.
+  - title:
+      en: "When in doubt, a person takes over"
+      pt: "Na dúvida, uma pessoa assume"
+    body:
+      en: >-
+        If anything goes wrong (a missing key, a provider error, a refused or cut-off answer), the
+        conversation goes to a person and nothing is sent to the customer.
+      pt: >-
+        Se algo dá errado (falta de chave, erro do provedor, resposta recusada ou cortada), a
+        conversa passa para uma pessoa e nada é enviado ao cliente.
+  - title:
+      en: "Tested on real traffic, with zero risk"
+      pt: "Testado com tráfego real, sem risco"
+    body:
+      en: >-
+        Before answering anyone, the system listened to the official WhatsApp number in "shadow
+        mode", with every outgoing message blocked in three separate layers.
+      pt: >-
+        Antes de responder a qualquer pessoa, o sistema ouviu o número oficial do WhatsApp em
+        "modo sombra", com toda mensagem de saída bloqueada em três camadas separadas.
+  - title:
+      en: "Rules the AI can't skip"
+      pt: "Regras que a IA não pode pular"
+    body:
+      en: >-
+        Measured on real conversations, the AI ignored some instructions: 11 of 21 pipeline moves
+        broke a rule. I moved rules like these from the instructions into code, and replies stuck at
+        the action limit went from 4 of 24 to zero.
+      pt: >-
+        Medindo conversas reais, vi que a IA ignorava instruções: 11 de 21 movimentos no funil
+        quebravam uma regra. Tirei regras assim das instruções e pus no código, e as respostas
+        travadas no limite de ações caíram de 4 em 24 para zero.
+  - title:
+      en: "Measured, not guessed"
+      pt: "Medido, não achado"
+    body:
+      en: >-
+        The pilot's first report (25 conversations, 213 messages, 142 actions taken by the AI)
+        turned into 14 findings, each with the database query that reproduces it.
+      pt: >-
+        O primeiro relatório do piloto (25 conversas, 213 mensagens, 142 ações da IA) virou 14
+        achados, cada um com a consulta ao banco de dados que o reproduz.
+stack:
+  - Node.js
+  - PostgreSQL
+  - Claude API
+  - WhatsApp Cloud API
+  - React
+cover: ../../assets/projects/smartek-ai-agents/cover.png
+coverAlt:
+  en: "Illustration: a lead writes on WhatsApp, the AI agent replies and updates the CRM, and a person takes over if anything fails"
+  pt: "Ilustração: um lead escreve no WhatsApp, o agente de IA responde e atualiza o CRM, e uma pessoa assume se algo falhar"
+order: 2
+featured: true
+draft: false

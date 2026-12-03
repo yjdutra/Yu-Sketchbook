@@ -1,5 +1,6 @@
 # Fonte: README do repositório (github.com/yjdutra/Yu-book) e as imagens de .github/assets/.
-# RN-06: os números (US$ 0,20, 11 ferramentas, seis semanas, 449 + 60 testes) vêm do README.
+# RN-06: os números (US$ 0,20, 25 ferramentas, seis semanas, 780 + 121 testes) vêm do README
+# (números do README conferidos em 2026-12-02).
 name: Yu-book
 tagline:
   en: "A personal second brain with an AI assistant that works on your own notes."
@@ -54,11 +55,11 @@ highlights:
     body:
       en: >-
         Assistants like Claude can read and update the same notes and boards, with secure sign-in
-        (an MCP server with 11 tools and OAuth 2.1). Writing sits behind two independent layers of
+        (an MCP server with 25 tools and OAuth 2.1). Writing sits behind two independent layers of
         protection.
       pt: >-
         Assistentes como o Claude leem e atualizam as mesmas notas e quadros, com login seguro (um
-        servidor MCP com 11 ferramentas e OAuth 2.1). Escrever exige passar por duas camadas de
+        servidor MCP com 25 ferramentas e OAuth 2.1). Escrever exige passar por duas camadas de
         proteção independentes.
   - title:
       en: "A second brain that searches in Portuguese"
@@ -77,12 +78,12 @@ highlights:
     body:
       en: >-
         I built it in about six weeks with Claude Code and 9 specialist AI agents set up in the
-        repository. 449 automated tests run the whole server against a real database; 60 more
+        repository. 780 automated tests run the whole server against a real database; 121 more
         cover the MCP server.
       pt: >-
         Construí em cerca de seis semanas com o Claude Code e 9 agentes de IA especialistas
-        configurados no repositório. São 449 testes automáticos rodando o servidor inteiro contra
-        um banco de dados real, e outros 60 no servidor MCP.
+        configurados no repositório. São 780 testes automáticos rodando o servidor inteiro contra
+        um banco de dados real, e outros 121 no servidor MCP.
 stack:
   - TypeScript
   - React

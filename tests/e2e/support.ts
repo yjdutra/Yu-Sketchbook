@@ -20,7 +20,7 @@ export type SitePage = {
   path: string;
   locale: Locale;
   status: number;
-  kind: "home" | "project" | "404" | "cv";
+  kind: "home" | "project" | "404";
 };
 
 // Todas as páginas que o visitante pode abrir. A matriz da skill é o mínimo; layout e axe rodam
@@ -39,13 +39,6 @@ export function sitePages(): SitePage[] {
       const path = projectPath(slug, locale);
       pages.push({ name: `projeto ${slug} ${locale}`, path, locale, status: 200, kind: "project" });
     }
-    pages.push({
-      name: `cv ${locale}`,
-      path: locale === "en" ? "/cv/" : "/pt/cv/",
-      locale,
-      status: 200,
-      kind: "cv",
-    });
   }
   // O `astro preview` responde a qualquer caminho inexistente com a 404 EN (404.html). A 404 PT
   // por caminho (/pt/xyz → pt/404) é do Caddy e é testada no redirects.spec.ts; aqui a PT é aberta

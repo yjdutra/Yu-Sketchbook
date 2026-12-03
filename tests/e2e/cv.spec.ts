@@ -1,5 +1,6 @@
-// RF-09 e RF-08: o CV em PDF, um por idioma, servido de public/cv/. O conteúdo (sem telefone,
-// RN-07) é conferido pelo `pnpm budget`, que extrai o texto do PDF.
+// RF-09 e RF-08: o CV em PDF, um por idioma, servido de public/cv/. Vem da base de currículos do
+// Consultor de carreira (`pnpm cv`); o conteúdo sem telefone (RN-07) é conferido pelo `pnpm cv` e
+// pelo `pnpm budget`, que extraem o texto do PDF.
 import { expect, test } from "@playwright/test";
 import { loadCollection, localizedText } from "../support/content";
 import { homePath, LOCALES } from "./support";
@@ -18,12 +19,7 @@ for (const locale of LOCALES) {
     expect(body.length).toBeGreaterThan(2048);
   });
 
-  test(`CV ${locale}: a página-fonte /cv responde e a home linka o PDF do idioma`, async ({
-    page,
-    request,
-  }) => {
-    const source = await request.get(locale === "en" ? "/cv/" : "/pt/cv/");
-    expect(source.status()).toBe(200);
+  test(`CV ${locale}: a home linka o PDF do idioma`, async ({ page }) => {
     await page.goto(homePath(locale));
     // Hero (RF-08) e Contato (RF-09).
     expect(await page.locator(`a[href="${href}"]`).count()).toBeGreaterThanOrEqual(2);
